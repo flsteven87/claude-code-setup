@@ -152,7 +152,7 @@ class AgentContractTests(unittest.TestCase):
             (HOME / ".codex/AGENTS.md").read_text(encoding="utf-8"),
             (CLAUDE_HOME / "CLAUDE.md").read_text(encoding="utf-8"),
             (AGENTS / "AGENTS.md").read_text(encoding="utf-8"),
-            (CLAUDE_HOME / "commands/ship.md").read_text(encoding="utf-8"),
+            (CLAUDE_HOME / "commands/deliver.md").read_text(encoding="utf-8"),
             (CLAUDE_HOME / "README.md").read_text(encoding="utf-8"),
             (CLAUDE_HOME / "setup.sh").read_text(encoding="utf-8"),
         )

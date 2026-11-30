@@ -1,7 +1,7 @@
 # Claude Code Setup
 
 My personal [Claude Code](https://claude.ai/code) configuration — a layered context architecture, a
-fail-closed permission defense, and an end-to-end ship pipeline (`/ship`).
+fail-closed permission defense, and an end-to-end ship pipeline (`/deliver`).
 
 > **Security notice:** this repo contains hooks that **auto-execute shell commands** when Claude Code
 > runs. Read the current `permissions.defaultMode` and hook registrations from `settings.json`, then
@@ -78,7 +78,7 @@ not interpret arbitrary programs or replace the task's authorization boundary.
 ├── hooks/                       # Hook implementations; settings.json selects the active set
 ├── agents/                      # Custom subagents
 ├── bin/                         # Maintenance scripts
-├── commands/ship.md             # Thin /ship adapter to the shared canonical contract
+├── commands/deliver.md          # Thin /deliver adapter to the shared ship contract
 ├── skills/                      # Local skills + shared skill links + Matt manifest
 └── workflows/deep-research.js   # Routed research workflow with per-stage models
 ```
@@ -159,14 +159,14 @@ rules and hooks loaded.
 Every skill lives in the shared workspace `~/.agents/skills`, which Codex reads directly. `setup.sh`
 links each one into `skills/` (ignored machine state) and skips the names listed with reasons in
 `~/.agents/skills/.claude-skip`, such as `code-review` and `ship`, which Claude reaches through
-`~/.agents` and the `/ship` adapter. It verifies required shared targets, safely creates missing native links without replacing
+`~/.agents` and the `/deliver` adapter. It verifies required shared targets, safely creates missing native links without replacing
 an existing path, and fails on a dangling link. It does not install or restore canonical skills;
 restore `~/.agents/skills` before running setup on a new machine.
 
 Shared behavior uses one canonical contract or two runtime-specific adapters with the same explicit
 completion criteria:
 
-- `ship` is canonical at `~/.agents/skills/ship/SKILL.md`; Claude `/ship` and Codex `$ship` are thin
+- `ship` is canonical at `~/.agents/skills/ship/SKILL.md`; Claude `/deliver` and Codex `$ship` are thin
   adapters that run only on the user's request to ship, typed or in prose.
 - Claude and Codex `handoff` both write the primary checkout's root `MEMORY.md` and refuse to
   overwrite a different active checkpoint.
@@ -188,7 +188,7 @@ configuration before dispatch; the README does not cache model aliases, cost rat
 
 | Command | What it does |
 |---|---|
-| `/ship` | Thin adapter to the shared reviewed-commit delivery contract: push/PR gates, merge, established deployment, observation, and exact task-local cleanup. |
+| `/deliver` | Thin adapter to the shared reviewed-commit delivery contract: push/PR gates, merge, established deployment, observation, and exact task-local cleanup. |
 
 Everything else comes from the skills layer: spec, ticket, implement, debug, TDD and review flows
 are Matt Pocock's skills under `~/.agents/skills`.
@@ -208,7 +208,7 @@ criteria, with the method left to the model. The harness system prompt already c
 discipline, message shape, and autonomy, so the file carries only what it does not:
 
 - **Authority** — a change request authorizes the whole local loop through the commit; a short list
-  of irreversible actions is confirmed at the point of action; `/ship` owns delivery on request
+  of irreversible actions is confirmed at the point of action; `/deliver` owns delivery on request
 - **Scope** — deliver at the intended scope, report nearby bugs as follow-ups, commit tests only
   where the task or the repository asks
 - **Simplicity** — simplest shape first; every mechanism names the failure it prevents and leaves

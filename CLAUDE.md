@@ -15,6 +15,8 @@ Rules:
 
 - `/name` directly invokes a Claude-installed skill. Claude's `disable-model-invocation: true`
   remains its native user-only gate.
+- `$ship` is the shared contract, reached as `/deliver`. Claude's built-in `/ship` (ship-local)
+  opens a PR and never merges; it is not `$ship`. A prose request to ship runs the shared contract.
 - Codex is the implementer for substantial bounded work when it can reach the evidence.
 - Subagent models: pass `haiku` for search and lookup (Explore, locating files or symbols, fetching a
   page) and `sonnet` for reading that needs understanding or research synthesis. Reviewers,
