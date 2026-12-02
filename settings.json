@@ -75,7 +75,8 @@
       "Bash(dd if=*)",
       "Bash(git commit --amend)",
       "Bash(git commit --amend *)",
-      "Bash(git rebase -i *)"
+      "Bash(git rebase -i *)",
+      "SendFeedback"
     ],
     "defaultMode": "auto"
   },
@@ -92,6 +93,13 @@
     "anthropic-skills:deep-research": "user-invocable-only",
     "anthropic-skills:import-memory": "user-invocable-only",
     "anthropic-skills:google-workspace": "name-only",
+    "anthropic-skills:docs": "name-only",
+    "anthropic-skills:docx": "name-only",
+    "anthropic-skills:pptx": "name-only",
+    "anthropic-skills:xlsx": "name-only",
+    "anthropic-skills:pdf": "name-only",
+    "anthropic-skills:chrome-browser": "name-only",
+    "anthropic-skills:skill-creator": "name-only",
     "claude-in-chrome": "user-invocable-only",
     "owl-design": "user-invocable-only",
     "setup-hygiene": "user-invocable-only",
