@@ -117,7 +117,6 @@ shared_skill_targets=(
   "$HOME/.agents/skills/codebase-design/SKILL.md"
   "$HOME/.agents/skills/orca-cli/SKILL.md"
   "$HOME/.agents/skills/strategy-review/SKILL.md"
-  "$HOME/.agents/skills/audit-pr-topics/SKILL.md"
   "$HOME/.agents/skills/reverse-thinking/SKILL.md"
   "$HOME/.agents/skills/wayfinder/SKILL.md"
 )

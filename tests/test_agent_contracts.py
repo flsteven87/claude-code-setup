@@ -31,11 +31,9 @@ MILESTONE_WORKFLOW_SKILLS = (
     "codebase-design",
     "orca-cli",
     "strategy-review",
-    "audit-pr-topics",
     "wayfinder",
 )
 NATIVE_SHARED_SKILLS = (
-    "audit-pr-topics",
     "milestone-dispatch",
     "rehydrate",
     "strategy-review",
